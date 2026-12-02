@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raksha360 — AI-Powered Landslide Early Warning System | NER</title>
-  <meta name="description" content="Raksha360: AI-powered landslide risk monitoring and early warning system for North East India. Detect the Signs. Protect Lives." />
+  <title>Raksha360 — AI-Powered Pan-India Landslide Early Warning System (Maharashtra &amp; NER)</title>
+  <meta name="description" content="Raksha360: AI-powered landslide risk monitoring and early warning system across Maharashtra (Western Ghats &amp; Konkan) and North East India. Detect the Signs. Protect Lives." />
   <meta name="theme-color" content="#1e293b" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +34,7 @@
     </div>
     <div class="logo-text-block">
       <span class="logo-name">Raksha<span>360</span></span>
-      <span class="logo-tagline">Landslide Early Warning · NER</span>
+      <span class="logo-tagline">Pan-India Early Warning · MH &amp; NER</span>
     </div>
     <!-- Legacy selectors kept for any JS compatibility -->
     <span class="logo-dot" style="display:none"></span>
@@ -97,6 +97,14 @@
 
       <!-- Option B: Dropdown -->
       <div class="loc-select-row">
+        <label class="loc-select-label" for="locRegion">Region</label>
+        <select class="loc-select" id="locRegion" onchange="onModalRegionChange()">
+          <option value="ALL">All Regions (Maharashtra + NER)</option>
+          <option value="Maharashtra" selected>Maharashtra (Western Ghats &amp; Konkan)</option>
+          <option value="NER">North Eastern Region (NER)</option>
+        </select>
+      </div>
+      <div class="loc-select-row">
         <label class="loc-select-label" for="locState" data-i18n="modal_state">State</label>
         <select class="loc-select" id="locState" onchange="populateDistrictSelect()">
           <option value="" data-i18n="modal_select_state">Select State…</option>
@@ -144,7 +152,7 @@
         <!-- Name field for Sign Up -->
         <div class="auth-form-group" id="groupCitizenName" style="display:none;">
           <label for="citizenNameInput">Full Name</label>
-          <input type="text" id="citizenNameInput" class="auth-input" placeholder="e.g. Tenzing Norbu" autocomplete="name">
+          <input type="text" id="citizenNameInput" class="auth-input" placeholder="e.g. Aarav Deshmukh" autocomplete="name">
         </div>
 
         <div class="auth-form-group">
@@ -246,7 +254,7 @@
       <div class="hero-left">
         <div class="hero-badge">
           <span class="hero-badge-dot"></span>
-          <span data-i18n="hero_badge">Raksha360 · NER Landslide Monitoring System · SIH 2026</span>
+          <span data-i18n="hero_badge">Pan-India Landslide Monitoring (Maharashtra &amp; NER) · Seva Innovation Challenge</span>
         </div>
 
         <h1 class="hero-title">
@@ -258,7 +266,7 @@
         <p class="hero-desc" data-i18n="hero_desc">
           AI-powered landslide risk monitoring that helps communities and
           authorities understand changing terrain risk before it becomes a disaster.
-          Covering all of North East India — real rainfall data, real AI predictions.
+          Covering Maharashtra (Western Ghats &amp; Konkan) and North East India — real rainfall data, soil moisture, and explainable AI predictions.
         </p>
 
         <div class="hero-ctas">
@@ -278,7 +286,7 @@
       <div class="hero-visual">
         <div class="hero-risk-preview">
           <div class="preview-location">
-            📍 <strong id="previewStationName">Kohima, Nagaland</strong>
+            📍 <strong id="previewStationName">Gaganbawda (Karul Ghat), Maharashtra</strong>
           </div>
           <div class="preview-risk-number" id="previewScore">63</div>
           <div class="preview-risk-label" id="previewLevel">
@@ -331,7 +339,7 @@
       <div class="cap-card">
         <span class="cap-icon">🗺️</span>
         <div class="cap-title">Monitor Risk</div>
-        <div class="cap-desc">Real-time landslide risk scores for monitoring stations across all 8 NE states, updated from live rainfall data.</div>
+        <div class="cap-desc">Real-time landslide risk scores for 27 verified locations across Maharashtra and all 8 NE states, updated from rainfall &amp; soil moisture data.</div>
       </div>
       <div class="cap-card">
         <span class="cap-icon">🧠</span>
@@ -396,23 +404,23 @@
   <section class="about-section" id="about">
     <div class="about-inner">
       <div class="about-text">
-        <h2>Built for North East India's Terrain</h2>
-        <p>North East India is one of the most landslide-prone regions in the world. Steep slopes, heavy monsoon rainfall, seismic activity, and fragile geology combine to create conditions where communities need early warning — not after the fact.</p>
-        <p>Raksha360 uses real rainfall data from the Open-Meteo Archive API (2025–2026), gradient boosting machine learning, and explainable AI to give both citizens and authorities a clear, actionable picture of risk.</p>
-        <p style="font-size:11px; color: var(--text-faint); font-style: italic;">Risk scores are model estimates. Not certified forecasts — always follow official government advisories.</p>
+        <h2>Built for Maharashtra &amp; North East India's Terrain</h2>
+        <p>Both Maharashtra's Western Ghats / Konkan belt (Raigad, Ratnagiri, Pune, Satara, Kolhapur, Sindhudurg, Nashik, Thane, Palghar) and North East India face recurring monsoon-triggered landslides. Steep basaltic and Himalayan slopes, intense cloudbursts, and fragile terrain require proactive early warning — not after the fact.</p>
+        <p>Raksha360 unites official GSI &amp; NRSC Landslide Atlas inventories with Open-Meteo ERA5-Land rainfall, soil moisture, and DEM slope data using explainable gradient boosting AI.</p>
+        <p style="font-size:11px; color: var(--text-faint); font-style: italic;">Monitoring points represent historical landslide sites and virtual/modelled locations (no physical ground sensors installed). Not certified forecasts — always follow official SDMA/IMD advisories.</p>
       </div>
       <div class="about-stats">
         <div class="about-stat">
-          <div class="about-stat-num">12</div>
-          <div class="about-stat-label">Monitoring Stations</div>
+          <div class="about-stat-num">27</div>
+          <div class="about-stat-label">MH + NER Locations</div>
         </div>
         <div class="about-stat">
-          <div class="about-stat-num">8</div>
-          <div class="about-stat-label">NE States Covered</div>
+          <div class="about-stat-num">9 + 8</div>
+          <div class="about-stat-label">MH Districts + NE States</div>
         </div>
         <div class="about-stat">
           <div class="about-stat-num">Real</div>
-          <div class="about-stat-label">Rainfall Data 2025–26</div>
+          <div class="about-stat-label">ERA5-Land &amp; GSI Data</div>
         </div>
         <div class="about-stat">
           <div class="about-stat-num">360°</div>
@@ -595,9 +603,21 @@
 
     <!-- Station List -->
     <div class="station-panel">
-      <div class="panel-header">
-        <span class="panel-header-title">📡 NER Monitoring Stations</span>
-        <span class="panel-header-sub">Select a station to inspect</span>
+      <div class="panel-header" style="flex-wrap:wrap;gap:8px;">
+        <div>
+          <span class="panel-header-title">📡 Pan-India Monitoring Locations</span>
+          <span class="panel-header-sub">Maharashtra (Primary) &amp; NER · Select to inspect</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto;">
+          <select id="regionFilterSelect" onchange="onRegionFilterChange()" aria-label="Filter by region" style="font-size:11.5px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);">
+            <option value="ALL">All Regions (27)</option>
+            <option value="Maharashtra" selected>Maharashtra (15)</option>
+            <option value="NER">North East / NER (12)</option>
+          </select>
+          <select id="districtFilterSelect" onchange="onDistrictFilterChange()" aria-label="Filter by district" style="font-size:11.5px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);">
+            <option value="ALL">All Districts</option>
+          </select>
+        </div>
       </div>
       <div class="table-wrap">
         <table class="station-table" role="grid">
@@ -731,7 +751,7 @@
           <p class="ml-accuracy" id="mlAccuracy"></p>
         </div>
 
-        <div class="real-data-note">✅ REAL DATA — Open-Meteo Archive API (2025–2026)</div>
+        <div class="real-data-note">✅ REAL DATA — Open-Meteo ERA5-Land + GSI/NRSC Inventory · Virtual Points (No Physical Sensors)</div>
       </div>
     </aside>
   </section>
@@ -770,6 +790,7 @@
           <div class="map-layer-toggles">
             <button class="map-layer-btn active" id="layerRisk"     onclick="toggleLayer('risk')"     title="Risk Markers" data-i18n="map_layer_risk">⚠ Risk</button>
             <button class="map-layer-btn active" id="layerLabels"   onclick="toggleLayer('labels')"   title="Station Labels" data-i18n="map_layer_labels">🏷 Labels</button>
+            <button class="map-layer-btn active" id="layerHistory"  onclick="toggleLayer('history')"  title="Verified Historical Landslide Sites">📜 Historical</button>
             <button class="map-layer-btn"         id="layerRainfall" onclick="toggleLayer('rainfall')" title="Rainfall Heatmap" data-i18n="map_layer_rainfall">🌧 Rainfall</button>
             <button class="map-layer-btn"         id="layerTerrain"  onclick="toggleLayer('terrain')"  title="Terrain View" data-i18n="map_layer_terrain">⛰ Terrain</button>
           </div>
@@ -958,11 +979,11 @@
         <div class="form-row">
           <div class="form-group">
             <label for="reportLat">Latitude</label>
-            <input type="number" id="reportLat" class="form-input" placeholder="e.g. 25.59" step="any" />
+            <input type="number" id="reportLat" class="form-input" placeholder="e.g. 18.11" step="any" />
           </div>
           <div class="form-group">
             <label for="reportLon">Longitude</label>
-            <input type="number" id="reportLon" class="form-input" placeholder="e.g. 91.88" step="any" />
+            <input type="number" id="reportLon" class="form-input" placeholder="e.g. 73.58" step="any" />
           </div>
         </div>
         <div class="form-btns">
@@ -1023,8 +1044,8 @@
 
     <div class="authority-header">
       <div class="authority-header-left">
-        <h1>🛡️ Raksha360 — NER Risk Command Centre</h1>
-        <p>Disaster Management Authority · North East India · SIH 2026</p>
+        <h1>🛡️ Raksha360 — Pan-India Risk Command Centre</h1>
+        <p>Disaster Management Authority · Maharashtra &amp; North East India · Seva Innovation Challenge</p>
       </div>
       <div class="authority-header-right">
         <div class="authority-live-badge">
@@ -1040,7 +1061,7 @@
     <!-- Authority Early Warning Control & Automated Dispatch Status -->
     <div class="authority-alert-bar">
       <div class="auth-bar-left">
-        <span class="auth-role-pill">🏛️ Authenticated Commander: SDMA NER</span>
+        <span class="auth-role-pill">🏛️ Authenticated Commander: SDMA (Maharashtra &amp; NER)</span>
         <span class="auth-bar-sub">Active Automated Alert Engine: Listening for telemetry crossing High/Critical (Score ≥ 60)</span>
       </div>
       <div class="auth-bar-right">
@@ -1078,7 +1099,7 @@
       <div class="card card--rain">
         <p class="card-label">🌧 Avg Rain Today</p>
         <p class="card-value" id="cardRain">–<span class="card-unit">mm</span></p>
-        <p class="card-sub">Across NE India</p>
+        <p class="card-sub">Across MH &amp; NE India</p>
       </div>
     </section>
 
@@ -1087,9 +1108,18 @@
 
       <!-- Full station table -->
       <div class="station-panel">
-        <div class="panel-header">
-          <span class="panel-header-title">📡 All NER Monitoring Stations</span>
-          <span class="panel-header-sub">Sorted by risk score — click to inspect</span>
+        <div class="panel-header" style="flex-wrap:wrap;gap:8px;">
+          <div>
+            <span class="panel-header-title">📡 All Pan-India Monitoring Locations</span>
+            <span class="panel-header-sub">Sorted by risk score — click to inspect</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;margin-left:auto;">
+            <select id="authRegionFilterSelect" onchange="onAuthRegionFilterChange()" aria-label="Filter authority table by region" style="font-size:11.5px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);">
+              <option value="ALL">All Regions</option>
+              <option value="Maharashtra" selected>Maharashtra</option>
+              <option value="NER">North East (NER)</option>
+            </select>
+          </div>
         </div>
         <div class="table-wrap">
           <table class="station-table" role="grid">
@@ -1222,11 +1252,11 @@
      FOOTER
 ══════════════════════════════════════════════════ -->
 <footer class="footer">
-  <p><span class="footer-brand">Raksha360</span> &nbsp;·&nbsp; Geo-Guardians &nbsp;·&nbsp; Smart India Hackathon 2026 — Problem ID: SIH 26001</p>
+  <p><span class="footer-brand">Raksha360</span> &nbsp;·&nbsp; Geo-Guardians &nbsp;·&nbsp; Seva Innovation Challenge — Pan-India (Maharashtra &amp; NER)</p>
   <p class="footer-note">
-    Risk scores are model estimates (Gradient Boosting AI). Not certified forecasts —
-    always follow official government advisories and local authority instructions.
-    Real rainfall data: Open-Meteo Archive API (2025–2026).
+    Risk scores are model estimates (Gradient Boosting AI) on virtual/historical monitoring points (no physical sensors installed). Not certified forecasts —
+    always follow official SDMA/IMD advisories and local authority instructions.
+    Datasets: Open-Meteo ERA5-Land Archive (2025–2026), Copernicus DEM, GSI Bhusanket &amp; NRSC Landslide Atlas (2023).
   </p>
 </footer>
 

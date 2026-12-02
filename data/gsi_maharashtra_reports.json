@@ -1,0 +1,586 @@
+{
+  "source_name": "Geological Survey of India (GSI) - Bhusanket Statewise Landslide Report Catalog",
+  "source_url": "https://bhusanket.gsi.gov.in/statewiseLandslideReport.html",
+  "raw_endpoint": "https://bhusanket.gsi.gov.in/json/LandslideReport/LandslideReport.json",
+  "retrieved_at_utc": "2026-12-02T17:06:31Z",
+  "total_maharashtra_reports": 72,
+  "access_limitation_note": "GSI Bhusanket ArcGIS GIS FeatureServers (India_All_Landslided, Landslide_Polygon, Susceptibility) returned HTTP 499 Token Required; full study catalog metadata is publicly accessible.",
+  "reports": [
+    {
+      "sl_no": 296,
+      "acc_no": "Spl.pub.111",
+      "title": "LANDSLIDE COMPENDIUM OF MAHARASHTRA",
+      "project_type": "Compendium on Landslides - GSI Special Publication",
+      "field_season": "2016-2017",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 297,
+      "acc_no": "CR-022568",
+      "title": "A REPORT ON STUDY OF LANDSLIDES AND MACROSCALE LANDSLIDE HAZARD ZONATION ALONG MALSHEJ GHAT, PUNE AND THANE DISTRICTS, MAHARASHTRA",
+      "project_type": "Macro scale studies",
+      "field_season": "2004-2005",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 298,
+      "acc_no": "CRO-22644",
+      "title": "AN INTERIM REPORT ON MACROSCALE LANDSLIDE HAZARD ZONATION OF A TWO KM WIDE CORRIDOR AROUND NH 17 MUMBAI-GOA HIGHWAY ",
+      "project_type": "Macro scale studies",
+      "field_season": "2006-2009",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 299,
+      "acc_no": "22903",
+      "title": "REPORT ON LANDSLIDE HAZARD MACROZONATION IN PARTS OF RATNAGIRI DISTRICT, (TOPOSHEET NO. 47H/5)",
+      "project_type": "Macro scale studies",
+      "field_season": "2012-2013",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 300,
+      "acc_no": "CRO-23017",
+      "title": "A REPORT ON MACROSCALE LANDSLIDE HAZARD ZONATION (LHZ) IN PARTS OF RATNAGIRI DISTRICT (COVERING TOPOSHEET NO. 47G/12) MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2013-2015",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 301,
+      "acc_no": "CRO-23017",
+      "title": "REPORT ON 'MACROSCALE LANDSLIDE HAZARD ZONATION (LHZ) IN PARTS OF RATNAGIRI DISTRICT, MAHARASHTRA",
+      "project_type": "Macro scale studies",
+      "field_season": "2013-2015",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 302,
+      "acc_no": "CR-023126",
+      "title": "MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEET NOS. 47G/02, 47G/03, 47G/04 AND 47G/08 RATNAGIRI DISTRICT, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2015-2016",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 303,
+      "acc_no": "CR-023125",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF  TOPOSHEET NOS. 47H/15, 47L/03, 47H/11 & 47L/02 SINDHUDURG AND KOLHAPUR DISTRICTS, MAHARASHTRA",
+      "project_type": "Macro scale studies",
+      "field_season": "2015-2016",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 304,
+      "acc_no": "CR-023218",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEET NOS. 47H/06, 47H/10 & 47H/14 RATNAGIRI, SINDHUDURG AND KOLHAPUR DISTRICTS, MAHARASHTRA",
+      "project_type": "Macro scale studies",
+      "field_season": "2016-2017",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 305,
+      "acc_no": "CR-023219",
+      "title": "MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS NOS. 47G/06 AND 47G/07, RATNAGIRI DISTRICT, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2016-2017",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 306,
+      "acc_no": "CR-023220",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS NOS. 47H/16, 48E/09, 48E/10, 48E/13 & 48E/14, SINDHUDURG & KOLHAPUR DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2016-2017",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 307,
+      "acc_no": "CR-023345",
+      "title": "A REPORT ON IDENTIFICATION  AND PRELIMINARY ASSESSMENT OF VULNERABLE/ RISKY INHABITED HILL SLOPES IN PARTS OF MUMBAI URBAN AGGLOMERATION",
+      "project_type": "Macro scale studies",
+      "field_season": "2017-2018",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 308,
+      "acc_no": "CR-023351",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 48I/01, 48I/02, 48I/05, 48I/06, 47L/04 & 47L/08 IN PARTS OF RATNAGIRI, SINDHUDURG AND KOLHAPUR DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2017-2018",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 309,
+      "acc_no": "CR-023346",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47H/09, 47H/13 & 47L/01, SANGLI, KOLHAPUR & RATNAGIRI DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2017-2018",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 310,
+      "acc_no": "CR-023350",
+      "title": "MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47G/15, 47G/16, 47K/03 & 47K/04, RATNAGIRI, KOLHAPUR, SATARA AND SANGLI DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2017-2018",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 311,
+      "acc_no": "CR-023349",
+      "title": "MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47G/10 & 47G/11 IN PARTS OF RATNAGIRI AND SATARA DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2017-2018",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 312,
+      "acc_no": "CR-023348",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47G/12 & 47H/05 IN PARTS OF RATNAGIRI, KOLHAPUR AND SANGLI DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2017-2018",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 313,
+      "acc_no": "CR-023417",
+      "title": "A REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47B/16, 47F/04 & 47G/01 IN PARTS OF RATNAGIRI AND RAIGAD DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2018-2019",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 314,
+      "acc_no": "CR-023418",
+      "title": "A REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47G/05 & 47G/09 IN PARTS OF RATNAGIRI, RAIGAD AND SATARA DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2018-2019",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 315,
+      "acc_no": "CR-023419",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47F/16, 47G/13 & 47G/14 IN PARTS OF PUNE, SATARA AND RATNAGIRI DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2018-2019",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 316,
+      "acc_no": "CR-023420",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47E/10, 47E/11, 47E/12, 47E/14 & 47E/15 IN PARTS OF NASIK, AHMEDNAGAR, PUNE AND THANE DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2018-2019",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 317,
+      "acc_no": "CR-023421",
+      "title": "A REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47B/13, 47B/14, 47F/01 & 47F/02 IN PARTS OF RAIGAD DISTRICT, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2018-2019",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 318,
+      "acc_no": "CR-023494",
+      "title": "A REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47B/15, 47F/03 & 47F/07 IN PARTS OF RAIGAD AND PUNE DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2019-2020",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 319,
+      "acc_no": "CR-023498",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47F/08 & 47F/12 IN PARTS OF RAIGAD, PUNE, SATARA & RATNAGIRI, DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2019-2020",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 320,
+      "acc_no": "CR-023496",
+      "title": "A REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47F/10, 47F/11& 47F/15 IN PARTS OF PUNE AND RAIGAD DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2019-2020",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 321,
+      "acc_no": "CR-023495",
+      "title": "A REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47F/05, 47F/06 & PARTS OF 47E/08 IN PUNE AND RAIGAD DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2019-2020",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 322,
+      "acc_no": "CR-023497",
+      "title": "MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN PARTS OF TOPOSHEETS 47E/16, 47F/09 AND 47F/13 IN PARTS OF PUNE AND RAIGAD DISTRICTS, MAHARASHTRA.",
+      "project_type": "Macro scale studies",
+      "field_season": "2019-2020",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 323,
+      "acc_no": "CR-023688",
+      "title": "REPORT ON MACRO-SCALE (1:50,000) LANDSLIDE SUSCEPTIBILITY MAPPING IN EASTERN PARTS OF KOLHAPUR DISTRICT AND SOUTH-WESTERN PARTS OF RATNAGIRI DISTRICT, MAHARASHTRA ",
+      "project_type": "Macro scale studies",
+      "field_season": "2020-2021",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 324,
+      "acc_no": "23689",
+      "title": "DEVELOPMENT OF APPROPRIATE METHOD FOR LANDSLIDE SUSCEPTIBILITY MAPPING ON SCALE 1:10,000 (MESO-SCALE) IN WESTERN MAHARASHTRA",
+      "project_type": "Meso scale studies",
+      "field_season": "2020-2021",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 325,
+      "acc_no": "23706",
+      "title": "REPORT ON MESO-SCALE (1:10,000) LANDSLIDE SUSCEPTIBILITY MAPPING ALONG WAI-NAGEWADI-PANCHGANI ROAD SECTOR IN PASARNI GHAT, DISTRICT SATARA, MAHARASHTRA",
+      "project_type": "Meso scale studies",
+      "field_season": "2021-2022",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 326,
+      "acc_no": "23705",
+      "title": "REPORT ON MESO-SCALE (1:10,000) LANDSLIDE SUSCEPTIBILITY MAPPING ALONG DONJE-KONDHANPUR-SINHAGAD ROAD, DISTRICT PUNE, MAHARASHTRA",
+      "project_type": "Meso scale studies",
+      "field_season": "2021-2022",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 327,
+      "acc_no": "CR-014011",
+      "title": "A GEOTECHNICAL NOTE ON THE DEVELOPMENT OF CRACKS AND COLLAPSE OF THE HOUSES OF JUNA BAZAR, BHIR TOWN, BHIR DISTRICT, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "1969-1970",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 328,
+      "acc_no": "15367",
+      "title": "A REPORT ON THE LANDSLIDES OF RATNAGIRI DISTRICT, MAHARASHTRA DURING JUNE AND JULY 1983.",
+      "project_type": "Post Disaster Studies",
+      "field_season": "1982-1983",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 329,
+      "acc_no": "CR-017743",
+      "title": "PRELIMINARY GEOTECHNICAL NOTE ON THE RECONNAISSANCE OF THE REPORTED LAND SUBSIDENCE AND LANDSLIDE AREAS IN MANGAON, MHASLA AND SHRIVARDHAN TEHSILS, RAIGAD DISTRICT, MAHRASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "1985-1986",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 330,
+      "acc_no": "CR-017544",
+      "title": "A PRELIMINARY GEOTECHNICAL APPRAISAL OF THE DEVELOPMENT OF CRACKS AND ROLLING OF BOULDERS ALONG STEEP HILL SLOPE, NEAR RAJAPURI VILLAGE, TAHSIL MURUDJANJIRA, DISTRICT RAIGAD, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "1985-1986",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 331,
+      "acc_no": "CR-021594",
+      "title": "A REPORT ON GEOPHYSICAL INVESTIGATION FOR STUDY OF LAND SUBSIDENCE/COLLAPSING OF HOUSES IN BETAWAD AREA, DHULE DISTRICT, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "1996-1997",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 332,
+      "acc_no": "CRO-22533",
+      "title": "PRELIMINARY APPRAISAL OF LANDSLIDES AND SOIL CREEP (JULY-2000) IN COASTAL PARTS OF SINDHUDURG DISTRICT, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "1999-2000",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 333,
+      "acc_no": "CRO-22528",
+      "title": " AN INTERIM REPORT ON GEOLOGICAL INVESTIGATION OF 1ST JULY, 2005 LANDSLIDE AT BHILAR, TEHSIL MAHABALESHWAR, DISTRICT SATARA, MAHARASHTRA.",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2004-2005",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 334,
+      "acc_no": "CRO-22530",
+      "title": "A NOTE ON GROUND CRACKS AT TALAMACHIWADI, VILLAGE TALERAN, TALUKA JUNNAR, DISTRICT PUNE MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2004-2005",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 335,
+      "acc_no": "CRO-22645",
+      "title": "LANDSLIDE INVENTORY ALONG GHAT ROADS IN MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2005-2006",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 336,
+      "acc_no": "CRO-22526",
+      "title": "A NOTE ON RECONNOITARY GEOLOGICAL APPRAISAL OF LANDSLIDES OF JULY 2005 IN PARTS OF WESTERN MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2005-2006",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 337,
+      "acc_no": "CRO-22527",
+      "title": "A NOTE ON THE INCIDENCES OF LANDSLIDES, GROUND CRACKS AND THEIR RELATION WITH QUARRYING IN AREA NEAR TOL BUDRUK, RAIGAD DIST.",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2005-2006",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 338,
+      "acc_no": "CRO-22525",
+      "title": "PRELIMINARY APPRAISAL OF LANDSLIDES, LANDSLIPS AND GROUND CRACKS OF JULY-2005 IN KHED TEHSIL, RATNAGIRI DISTRICT, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2005-2006",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 339,
+      "acc_no": "CRO-22524",
+      "title": "A DRAFT REPORT ON THE RECONNOITORY ASSESSMENT OF SLOPE FAILURES OF JUNE 2007 IN MHASALA AND MURUD TALUKAS, RAIGAD DISTRICT, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2006-2007",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 340,
+      "acc_no": "CRO-22572",
+      "title": "LANDSLIDE INVENTORY ALONG GHAT ROADS IN WESTERN MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2006-2007",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 341,
+      "acc_no": "CRO-22529",
+      "title": "A GEOLOGICAL NOTE ON THE GROUND CRACKS AT KALEWADI, VILLAGE JAMBHORI, TALUKA AMBEGAON, DISTRICT PUNE, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2006-2007",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 342,
+      "acc_no": "CR-022570",
+      "title": "THE RECCONOITORY APPRISAL OF TUNGI AREA, KARJAT TALUKA, RAIGAD DISTRICT, MAHARASHTRA FOR ITS VULNERIBILITY TO LANDSLIDE HAZARD",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2007-2008",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 343,
+      "acc_no": "CRO-22559",
+      "title": "VULNERABILITY OF MUMBRA BYPASS ALONG OLD NH4 ALIGNMENT, THANE DISTRICT, MAHARASHTRA TO LANDSLIDING: A RECONNOITORY EVALUATION",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2007-2008",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 344,
+      "acc_no": "CRO-22642",
+      "title": "INVENTORY OF LANDSLIDES OCCURING ALONG GHAT ROADS OF RAIGAD AND RATNAGIRI DISTRICTS, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2007-2009",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 345,
+      "acc_no": "CRO-22569",
+      "title": "A NOTE ON THE POST - DISASTER RECONNAISSANCE OF JULY 2009 LANDSLIDE ALONG JOGESHWARI - VIKROLI LINK ROAD, MUMBAI",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2008-2009",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 346,
+      "acc_no": "CR-022807",
+      "title": "FINAL REPORT ON INVENTORY OF LANDSLIDES ALONG GHAT SECTIONS IN PARTS OF RATNAGIRI, SINDHUDURG, SATARA, NASIK, THANE, KOLHAPUR AND PUNE DISTRICTS, WESTERN MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2009-2012",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 347,
+      "acc_no": "22902",
+      "title": "POST DISASTER RECONNAISSANCE OF SLOPE FAILURES/ LANDSLIDES IN RESPONSE TO MEDIA REPORTS/ CALL FROM SINDHUDURG DISTRICT",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2012-2013",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 348,
+      "acc_no": "22947",
+      "title": "POST-DISASTER RECONNAISSANCE OF SLOPE FAILURES/ LANDSLIDES IN RESPONSE TO MEDIA REPORTS/ CALLS FROM DISTRICT ADMINISTRATION & UPDATION OF INVENTORY",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2013-2014",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 349,
+      "acc_no": "CR-023016",
+      "title": " A REPORT ON ‘COMPILATION ON POST DISASTER RECONNAISSANCE OF SLOPE FAILURES/LANDSLIDES IN RESPONSE TO MEDIA REPORTS/ CALLS FROM DISTRICT ADMINISTRATION AND UPDATION OF INVENTORY’",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2014-2015",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 350,
+      "acc_no": "CRO-22532",
+      "title": "A NOTE ON THE ASSESSMENT OF FOUR SITES SHORTLISTED FOR REHABILITATION OF THE LANDSLIDE AFFECTED PART OF DASGAON VILLAGE, TALUKA MAHAD, DISTRICT RAIGAD, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2005-2006",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 351,
+      "acc_no": "CR-023221",
+      "title": "A REPORT ON IDENTIFICATION OF VULNERABLE/ RISKY INHABITED HILL SLOPES IN PARTS OF RAIGAD, RATNAGIRI, PUNE AND THANE DISTRICTS, MAHARASHTRA",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2015-2017",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 352,
+      "acc_no": "CRO-22544",
+      "title": "A REPORT ON SITE SPECIFIC STUDY OF BHILAR LANDSLIDE, TEHSIL MAHABALESHWAR, DIST. SATARA, MAHARASHTRA",
+      "project_type": "Site Specific Studies",
+      "field_season": "2006-2007",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 353,
+      "acc_no": "CRO-22758",
+      "title": "FINAL REPORT ON DETAILED STUDY OF DASGAON SLIDE RAIGAD DISTRICT, MAHARASHTRA",
+      "project_type": "Site Specific Studies",
+      "field_season": "2008-2012",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 354,
+      "acc_no": "22629",
+      "title": "A REPORT ON LANDSLIDE / LAND SUBSIDENCE AT THE WASTE DUMP OF WESTERN COAL FIELDS PIPALGAON OPEN CAST MINE",
+      "project_type": "Site Specific Studies",
+      "field_season": "2009-2010",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 355,
+      "acc_no": "CRO-23018",
+      "title": "REPORT ON SITE SPECIFIC GEOTECHNICAL EVALUATION OF AMBOLI LANDSLIDE COMPLEX, AMBOLI GHAT, SINDHUDURG DISTRICT, MAHARASHTRA",
+      "project_type": "Site Specific Studies",
+      "field_season": "2013-2015",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 356,
+      "acc_no": "CRO-22983",
+      "title": "A REPORT ON ‘AN APPRAISAL OF MALIN LANDSLIDE, DISTRICT PUNE, MAHARASHTRA AND RECONNOITORY ASSESSMENT OF VULNERABLE ZONES AROUND MALIN VILLAGE",
+      "project_type": "Site Specific Studies",
+      "field_season": "2014-2015",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1059,
+      "acc_no": "CR-023925",
+      "title": "Meso-scale (1:10,000) Landslide Susceptibility Mapping of Mahabaleshwar- Poladpur Road Sector in Ambenali Ghat, Satara and Raigad, Maharashtra",
+      "project_type": "Meso scale studies",
+      "field_season": "2022-2023",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1060,
+      "acc_no": "CR-023926",
+      "title": "Meso-scale (1:10,000) landslide susceptibility mapping of Nigudghar-Parmachi-Varandh Road Sector in Varandh Ghat, Pune and Raigad Districts, Maharashtra.",
+      "project_type": "Meso scale studies",
+      "field_season": "2022-2023",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1090,
+      "acc_no": "CR-024006",
+      "title": "Meso-scale (1:10,000) landslide susceptibility mapping along Mahabaleshwar-Kelghar and Mahabaleshwar-Tapola Road Sectors, District Satara, Maharashtra.",
+      "project_type": "Meso scale studies",
+      "field_season": "2023-2024",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1091,
+      "acc_no": "CR-024005",
+      "title": "Meso-scale (1:10,000) landslide susceptibility mapping along Amba-Sakharpa-Dabhole and Sakharpa-Vanzole Road Sectors, District Ratnagiri, Maharashtra.",
+      "project_type": "Meso scale studies",
+      "field_season": "2023-2024",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1115,
+      "acc_no": "CR 023704",
+      "title": "Geological and Geotechnical evaluation of slope failures in laterites and lateritic soils of Western Maharashtra",
+      "project_type": "Site Specific Studies",
+      "field_season": "2020-2022",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1116,
+      "acc_no": "CR-023927",
+      "title": "Identification and preliminary assessment of vulnerable/risky inhabited hill slopes in parts of Raigad district, Maharashtra.",
+      "project_type": "Site Specific Studies",
+      "field_season": "2022-2023",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1117,
+      "acc_no": "CR-023955",
+      "title": "Identification of vulnerable inhabited hill slopes in parts of Satara District, Maharashtra.",
+      "project_type": "Site Specific Studies",
+      "field_season": "2023-2024",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1126,
+      "acc_no": "CR-024142",
+      "title": "Meso-scale (1:10,000) landslide susceptibility mapping along Patan-Helwak-Koyananagar-Shirgaon Road Sector in Kumbharli Ghat, Satara and Ratnagiri, Maharashtra.",
+      "project_type": "Meso scale studies",
+      "field_season": "2024-2025",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1127,
+      "acc_no": "CR-024140",
+      "title": "Meso-scale (1:10,000) landslide susceptibility mapping along Tambewadi-Gagan Bavda-Telewadi Road Sectors, in parts of Sindhudurg and Kolhapur, Maharashtra.",
+      "project_type": "Meso scale studies",
+      "field_season": "2024-2025",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1162,
+      "acc_no": "PDLS_2024_49675",
+      "title": "Post-disaster Geological assessment of villages, Maharashtra, 2024",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2024-2025",
+      "state": "Maharashtra"
+    },
+    {
+      "sl_no": 1173,
+      "acc_no": "PDLS_2025_62742",
+      "title": "Post-disaster geological assessment of villages, Maharashtra, 2025",
+      "project_type": "Post Disaster Studies",
+      "field_season": "2025-2026",
+      "state": "Maharashtra"
+    }
+  ]
+}

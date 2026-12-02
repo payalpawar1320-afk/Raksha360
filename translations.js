@@ -3,6 +3,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 const STATE_NAMES_HI = {
+  'Maharashtra': 'महाराष्ट्र',
   'Meghalaya': 'मेघालय',
   'Nagaland': 'नागालैंड',
   'Mizoram': 'मिज़ोरम',
@@ -14,6 +15,21 @@ const STATE_NAMES_HI = {
 };
 
 const STATION_NAMES_HI = {
+  'Taliye (Mahad)': 'तलिए (महाड)',
+  'Irshalwadi (Khalapur)': 'इर्शालवाडी (खालापुर)',
+  'Dasgaon (Mahad)': 'दासगांव (महाड)',
+  'Malin (Ambegaon)': 'मालिन (आंबेगांव)',
+  'Tamhini Ghat (Mulshi)': 'ताम्हिणी घाट (मुलशी)',
+  'Bhor Ghat (Khandala)': 'भोर घाट (खंडाला)',
+  'Varandha Ghat (Bhor)': 'वरंधा घाट (भोर)',
+  'Posare (Chiplun)': 'पोसरे (चिपलुण)',
+  'Ambenali Ghat (Mahabaleshwar)': 'आंबेनळी घाट (महाबलेश्वर)',
+  'Ambeghar (Patan)': 'आंबेघर (पाटण)',
+  'Gaganbawda (Karul Ghat)': 'गगनबावडा (करुळ घाट)',
+  'Amboli Ghat': 'आंबोली घाट',
+  'Kasara Ghat (Igatpuri)': 'कसारा घाट (इगतपुरी)',
+  'Malshej Ghat': 'माळशेज घाट',
+  'Jawhar (Sahyadri Foothills)': 'जव्हार (सह्याद्री)',
   'Kohima': 'कोहिमा',
   'Cherrapunji': 'चेरापूंजी',
   'Mawsynram': 'मासिनराम',
@@ -43,7 +59,7 @@ const RISK_LEVELS_HI = {
 const TRANSLATIONS = {
   en: {
     // Topbar
-    logo_tagline: 'Landslide Early Warning · NER',
+    logo_tagline: 'Pan-India Early Warning · MH & NER',
     nav_home: 'Home',
     nav_map: 'Risk Map',
     nav_alerts: 'Alerts',
@@ -66,23 +82,23 @@ const TRANSLATIONS = {
     modal_view_risk: 'View Risk Assessment →',
 
     // Hero
-    hero_badge: 'NER Landslide Monitoring System · SIH 2026',
+    hero_badge: 'Pan-India Landslide Monitoring (Maharashtra & NER) · Seva Innovation Challenge',
     hero_title_sub: 'AI-Powered Landslide Early Warning & Risk Monitoring',
     hero_tagline: '"Detect the Signs. Protect Lives."',
-    hero_desc: 'AI-powered landslide risk monitoring that helps communities and authorities understand changing terrain risk before it becomes a disaster. Covering all of North East India — real rainfall data, real AI predictions.',
+    hero_desc: 'AI-powered landslide risk monitoring that helps communities and authorities understand changing terrain risk before it becomes a disaster. Covering Maharashtra (Western Ghats & Konkan) and North East India — real rainfall data, soil moisture, and explainable AI predictions.',
     hero_cta_near: '📍 Check Risk Near Me',
     hero_cta_map: '🗺 Explore Risk Map',
     hero_cta_report: '📷 Report a Hazard',
     hero_cta_authority: '🏛 Authority Dashboard',
 
     // Landing Stats
-    stat_stations: 'Monitored Stations',
+    stat_stations: 'Monitored Locations',
     stat_high_risk: 'High / Critical Risk',
-    stat_states: 'NER States Covered',
+    stat_states: 'States Covered (MH + 8 NER)',
     stat_accuracy: 'AI Model Accuracy',
 
     // Workflow
-    wf_title: '⚡ How Raksha360 Protects Lives Across North East India',
+    wf_title: '⚡ How Raksha360 Protects Lives Across Maharashtra & North East India',
     wf_sub: 'A seamless 8-step pipeline from meteorological satellites to on-ground disaster response',
 
     // Citizen View Station Bar
@@ -195,7 +211,7 @@ const TRANSLATIONS = {
     auth_stats_critical: 'Critical Risk Zones',
     auth_stats_pending: 'Pending Field Reports',
     auth_stats_alerted: 'Public Warnings Active',
-    auth_stats_stations: 'Total NER Stations',
+    auth_stats_stations: 'Total Pan-India Stations',
     auth_reports_title: '📷 Field Hazard Reports',
     auth_reports_sub: 'Citizen-submitted field observations — review and verify each report',
     auth_tab_all: 'All',
@@ -217,7 +233,7 @@ const TRANSLATIONS = {
 
   hi: {
     // Topbar
-    logo_tagline: 'भूस्खलन पूर्व चेतावनी प्रणाली · पूर्वोत्तर',
+    logo_tagline: 'अखिल भारतीय भूस्खलन पूर्व चेतावनी · महाराष्ट्र व पूर्वोत्तर',
     nav_home: 'होम',
     nav_map: 'जोखिम मानचित्र',
     nav_alerts: 'चेतावनी',
@@ -240,23 +256,23 @@ const TRANSLATIONS = {
     modal_view_risk: 'जोखिम मूल्यांकन देखें →',
 
     // Hero
-    hero_badge: 'पूर्वोत्तर भूस्खलन निगरानी प्रणाली · SIH 2026',
+    hero_badge: 'अखिल भारतीय भूस्खलन निगरानी (महाराष्ट्र व पूर्वोत्तर) · सेवा फाउंडेशन',
     hero_title_sub: 'एआई-आधारित भूस्खलन पूर्व चेतावनी व जोखिम निगरानी',
     hero_tagline: '"संकेतों को पहचानें। जीवन बचाएं।"',
-    hero_desc: 'एआई-संचालित भूस्खलन जोखिम निगरानी प्रणाली जो समुदायों और आपदा प्रबंधन अधिकारियों को आपदा बनने से पहले बदलते भू-जोखिम को समझने में मदद करती है। पूरे पूर्वोत्तर भारत को कवर करती है — वास्तविक वर्षा डेटा और एआई पूर्वानुमान।',
+    hero_desc: 'एआई-संचालित भूस्खलन जोखिम निगरानी प्रणाली जो समुदायों और आपदा प्रबंधन अधिकारियों को आपदा बनने से पहले बदलते भू-जोखिम को समझने में मदद करती है। महाराष्ट्र (पश्चिमी घाट व कोंकण) और पूर्वोत्तर भारत को कवर करती है — वास्तविक वर्षा डेटा और एआई पूर्वानुमान।',
     hero_cta_near: '📍 मेरे पास का जोखिम जांचें',
     hero_cta_map: '🗺 जोखिम मानचित्र देखें',
     hero_cta_report: '📷 खतरे की सूचना दें',
     hero_cta_authority: '🏛 प्राधिकरण डैशबोर्ड',
 
     // Landing Stats
-    stat_stations: 'निगरानी स्टेशन',
+    stat_stations: 'निगरानी स्थान',
     stat_high_risk: 'अति संवेदनशील / उच्च जोखिम',
-    stat_states: 'पूर्वोत्तर के सभी 8 राज्य',
+    stat_states: 'महाराष्ट्र + 8 पूर्वोत्तर राज्य',
     stat_accuracy: 'एआई मॉडल सटीकता',
 
     // Workflow
-    wf_title: '⚡ Raksha360 पूर्वोत्तर में जीवन की सुरक्षा कैसे करता है',
+    wf_title: '⚡ Raksha360 महाराष्ट्र और पूर्वोत्तर में जीवन की सुरक्षा कैसे करता है',
     wf_sub: 'मौसम उपग्रहों से लेकर ज़मीनी आपदा प्रतिक्रिया तक 8-चरणीय निर्बाध प्रणाली',
 
     // Citizen View Station Bar
@@ -369,7 +385,7 @@ const TRANSLATIONS = {
     auth_stats_critical: 'अति गंभीर जोखिम क्षेत्र',
     auth_stats_pending: 'लंबित फील्ड रिपोर्ट',
     auth_stats_alerted: 'सक्रिय सार्वजनिक चेतावनियां',
-    auth_stats_stations: 'कुल पूर्वोत्तर स्टेशन',
+    auth_stats_stations: 'कुल अखिल भारतीय स्टेशन',
     auth_reports_title: '📷 फील्ड खतरे की रिपोर्ट',
     auth_reports_sub: 'नागरिकों द्वारा सबमिट किए गए अवलोकन — समीक्षा करें और सत्यापित करें',
     auth_tab_all: 'सभी',

@@ -1,15 +1,18 @@
 // ═══════════════════════════════════════════════════════════════
-// Raksha360 — Dashboard Script
-// AI-Powered Landslide Early Warning & Risk Monitoring, NER
-// Wired to real Open-Meteo Archive data (2025-2026)
+// Raksha360 — Pan-India Dashboard Script (Maharashtra + NER)
+// AI-Powered Landslide Early Warning & Risk Monitoring
+// Wired to Open-Meteo ERA5-Land Archive + GSI/NRSC Inventories
 // ═══════════════════════════════════════════════════════════════
 
 // ── Chart instance (Chart.js) ──────────────────────────────────
 let rainfallChart = null;
 
-// ── Current active station ─────────────────────────────────────
+// ── Current active station & regional filters ──────────────────
 let _activeStation = null;
 let _simBase = 40;
+let _activeRegionFilter = 'Maharashtra';
+let _activeDistrictFilter = 'ALL';
+let _authRegionFilter = 'Maharashtra';
 
 // ── View state ─────────────────────────────────────────────────
 let _currentView = 'landing'; // 'landing' | 'citizen' | 'authority'
@@ -112,10 +115,10 @@ function setLanguage(lang) {
     }
     populateAlertsList();
     populateAlertsList('authorityWarningGrid');
-    populateWarnings();
+    if (typeof populateWarningsInto === 'function') populateWarnings();
     populateAuthorityPriorityList();
     updateDataBadge();
-    refreshMapMarkersLanguage();
+    if (typeof refreshMapMarkersLanguage === 'function') refreshMapMarkersLanguage();
     renderReportCards();
   }
 }
@@ -137,12 +140,13 @@ document.addEventListener('DOMContentLoaded', function () {
 // INITIALISATION
 // ═══════════════════════════════════════════════════════════════
 function initDashboard() {
+  populateLocationSelects();
+  populateDistrictFilterOptions();
   populateStatCards();
   populateStationTable();
   populateAuthorityTable();
-  populateLocationSelects();
 
-  var defaultStation = NER_DATA.stations[0];
+  var defaultStation = getFilteredStations(_activeRegionFilter, _activeDistrictFilter)[0] || NER_DATA.stations[0];
   _activeStation = defaultStation;
 
   setDetailPanel(defaultStation);
@@ -152,7 +156,7 @@ function initDashboard() {
   populateAlertsList('authorityWarningGrid');
   populateImpact(defaultStation);
   populatePriorityBlock(defaultStation);
-  populateWarnings();
+  if (typeof populateWarningsInto === 'function') populateWarnings();
   populateAuthorityPriorityList();
   updateDataBadge();
   populateMLAccuracy();
@@ -169,6 +173,73 @@ function initDashboard() {
   // Initialize 3-Tier Auth & Automated Alerts Engine
   initAuthUI();
   fetchAndRenderAlertHistory();
+}
+
+function getStationRegion(s) {
+  if (s && s.region) return s.region;
+  return (s && s.state === 'Maharashtra') ? 'Maharashtra' : 'NER';
+}
+
+function getFilteredStations(region, district) {
+  if (typeof NER_DATA === 'undefined' || !NER_DATA.stations) return [];
+  return NER_DATA.stations.filter(function (s) {
+    var regOk = !region || region === 'ALL' || getStationRegion(s).toLowerCase() === region.toLowerCase();
+    var distOk = !district || district === 'ALL' || (s.district || '').toLowerCase() === district.toLowerCase();
+    return regOk && distOk;
+  });
+}
+
+function populateDistrictFilterOptions() {
+  var distSel = document.getElementById('districtFilterSelect');
+  if (!distSel || typeof NER_DATA === 'undefined') return;
+  var stationsInReg = getFilteredStations(_activeRegionFilter, 'ALL');
+  var districts = [];
+  stationsInReg.forEach(function (s) {
+    if (s.district && districts.indexOf(s.district) === -1) districts.push(s.district);
+  });
+  districts.sort();
+  distSel.innerHTML = '<option value="ALL">' + (_activeRegionFilter === 'Maharashtra' ? 'All MH Districts (' + districts.length + ')' : 'All Districts (' + districts.length + ')') + '</option>';
+  districts.forEach(function (d) {
+    var opt = document.createElement('option');
+    opt.value = d;
+    opt.textContent = d;
+    distSel.appendChild(opt);
+  });
+}
+
+function onRegionFilterChange() {
+  var regSel = document.getElementById('regionFilterSelect');
+  _activeRegionFilter = regSel ? regSel.value : 'ALL';
+  _activeDistrictFilter = 'ALL';
+  populateDistrictFilterOptions();
+  populateStatCards();
+  populateStationTable();
+  populateAlertsList();
+  populateWarnings();
+  var filtered = getFilteredStations(_activeRegionFilter, _activeDistrictFilter);
+  if (filtered.length > 0) {
+    selectStation(filtered[0]);
+  }
+  fitMapToRegion(_activeRegionFilter, _activeDistrictFilter);
+}
+
+function onDistrictFilterChange() {
+  var distSel = document.getElementById('districtFilterSelect');
+  _activeDistrictFilter = distSel ? distSel.value : 'ALL';
+  populateStatCards();
+  populateStationTable();
+  var filtered = getFilteredStations(_activeRegionFilter, _activeDistrictFilter);
+  if (filtered.length > 0) {
+    selectStation(filtered[0]);
+  }
+  fitMapToRegion(_activeRegionFilter, _activeDistrictFilter);
+}
+
+function onAuthRegionFilterChange() {
+  var sel = document.getElementById('authRegionFilterSelect');
+  _authRegionFilter = sel ? sel.value : 'ALL';
+  populateAuthorityTable();
+  populateAuthorityPriorityList();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -307,12 +378,20 @@ document.addEventListener('click', function (e) {
   if (modal && e.target === modal) closeLocationModal();
 });
 
+function onModalRegionChange() {
+  populateLocationSelects();
+}
+
 function populateLocationSelects() {
   if (typeof NER_DATA === 'undefined') return;
 
-  // Collect unique states
+  var regEl = document.getElementById('locRegion');
+  var selectedRegion = regEl ? regEl.value : 'ALL';
+  var scopedStations = getFilteredStations(selectedRegion, 'ALL');
+
+  // Collect unique states for selected region
   var states = [];
-  NER_DATA.stations.forEach(function (s) {
+  scopedStations.forEach(function (s) {
     if (states.indexOf(s.state) === -1) states.push(s.state);
   });
   states.sort();
@@ -326,11 +405,12 @@ function populateLocationSelects() {
       opt.textContent = getLocalizedState(st);
       stateEl.appendChild(opt);
     });
+    if (states.length === 1) stateEl.value = states[0];
   }
 
   populateDistrictSelect();
 
-  // Populate Citizen Station dropdowns
+  // Populate Citizen Station dropdowns (all 27 locations, Maharashtra first)
   ['citizenStationSelect', 'monitoredStationSelect'].forEach(function(selId) {
     var sel = document.getElementById(selId);
     if (sel) {
@@ -339,7 +419,7 @@ function populateLocationSelects() {
       NER_DATA.stations.forEach(function(st) {
         var opt = document.createElement('option');
         opt.value = st.station;
-        opt.textContent = st.station + ', ' + st.state + ' (Risk: ' + st.risk_score + '/100)';
+        opt.textContent = '[' + getStationRegion(st) + '] ' + st.station + ', ' + st.district + ' (Risk: ' + st.risk_score + '/100)';
         sel.appendChild(opt);
       });
       if (_currentUser && _currentUser.monitoredStation) {
@@ -352,18 +432,20 @@ function populateLocationSelects() {
 }
 
 function populateDistrictSelect() {
+  var regEl     = document.getElementById('locRegion');
   var stateEl   = document.getElementById('locState');
   var stationEl = document.getElementById('locStation');
   if (!stationEl) return;
 
-  var selectedState = stateEl ? stateEl.value : '';
+  var selectedRegion = regEl ? regEl.value : 'ALL';
+  var selectedState  = stateEl ? stateEl.value : '';
   stationEl.innerHTML = '<option value="">' + t('modal_select_station', 'Select Station…') + '</option>';
 
-  NER_DATA.stations.forEach(function (s) {
+  getFilteredStations(selectedRegion, 'ALL').forEach(function (s) {
     if (!selectedState || s.state === selectedState) {
       var opt = document.createElement('option');
       opt.value = s.station;
-      opt.textContent = getLocalizedStation(s.station) + ' (' + s.district + ')';
+      opt.textContent = getLocalizedStation(s.station) + ' (' + s.district + ', ' + getLocalizedState(s.state) + ')';
       stationEl.appendChild(opt);
     }
   });
@@ -430,7 +512,7 @@ function initAuthUI() {
   }
 
   // Update Early Warning Status Bar to reflect current station's actual risk level
-  var currentStName = (_currentUser && _currentUser.monitoredStation) ? _currentUser.monitoredStation : (_activeStation ? _activeStation.station : 'Kohima');
+  var currentStName = (_currentUser && _currentUser.monitoredStation) ? _currentUser.monitoredStation : (_activeStation ? _activeStation.station : 'Taliye (Mahad)');
   var matchedSt = (typeof NER_DATA !== 'undefined' && NER_DATA.stations) ? NER_DATA.stations.find(function(s) { return s.station.toLowerCase() === currentStName.toLowerCase(); }) : null;
   var targetStation = matchedSt || _activeStation;
   updateEarlyWarningStatusBar(targetStation);
@@ -787,12 +869,16 @@ async function evaluateStationRiskAlert(station, triggerSource) {
 
   var payload = {
     stationName: station.station,
+    region: getStationRegion(station),
     state: station.state,
+    district: station.district || '',
     riskScore: station.risk_score,
     riskLevel: station.risk_level,
     rainfallToday: station.rainfall_today,
     rainfall7d: station.rainfall_7d,
-    whyFactors: station.slope_geology ? '• ' + station.slope_geology : '• Steep slope saturation from cumulative rainfall.',
+    whyFactors: station.landslide_history
+      ? '• ' + station.landslide_history + (station.slope_deg ? ' (DEM Slope: ' + station.slope_deg + '°)' : '')
+      : '• Steep slope saturation from cumulative rainfall.',
     triggerSource: triggerSource,
     currentUserEmail: activeEmail
   };
@@ -878,7 +964,7 @@ async function evaluateStationRiskAlert(station, triggerSource) {
 }
 
 async function triggerManualStationAlertEvaluation() {
-  var currentStName = (_currentUser && _currentUser.monitoredStation) ? _currentUser.monitoredStation : (_activeStation ? _activeStation.station : 'Kohima');
+  var currentStName = (_currentUser && _currentUser.monitoredStation) ? _currentUser.monitoredStation : (_activeStation ? _activeStation.station : 'Taliye (Mahad)');
   var matchedSt = (typeof NER_DATA !== 'undefined' && NER_DATA.stations) ? NER_DATA.stations.find(function(s) { return s.station.toLowerCase() === currentStName.toLowerCase(); }) : null;
   var target = matchedSt || _activeStation;
   if (target) {
@@ -1133,12 +1219,26 @@ function hideMLBox() {
 // STAT CARDS
 // ═══════════════════════════════════════════════════════════════
 function populateStatCards() {
-  var sc = NER_DATA.stat_cards;
-  setText('cardCritical', sc.critical);
-  setText('cardHigh',     sc.high);
-  setText('cardModerate', sc.moderate);
-  setText('cardLow',      sc.low);
-  setText('cardRain',     sc.avg_rain_today);
+  var stations = getFilteredStations(_activeRegionFilter, _activeDistrictFilter);
+  if (!stations || stations.length === 0) {
+    var sc = NER_DATA.stat_cards;
+    setText('cardCritical', sc.critical);
+    setText('cardHigh',     sc.high);
+    setText('cardModerate', sc.moderate);
+    setText('cardLow',      sc.low);
+    setText('cardRain',     sc.avg_rain_today);
+    return;
+  }
+  var crit = stations.filter(function(s) { return s.risk_level === 'CRITICAL'; }).length;
+  var high = stations.filter(function(s) { return s.risk_level === 'HIGH'; }).length;
+  var mod  = stations.filter(function(s) { return s.risk_level === 'MODERATE'; }).length;
+  var low  = stations.filter(function(s) { return s.risk_level === 'LOW'; }).length;
+  var avgR = (stations.reduce(function(acc, s) { return acc + (s.rainfall_today || 0); }, 0) / stations.length).toFixed(1);
+  setText('cardCritical', crit);
+  setText('cardHigh',     high);
+  setText('cardModerate', mod);
+  setText('cardLow',      low);
+  setText('cardRain',     avgR);
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1174,10 +1274,16 @@ function populateStationTable() {
   if (!tbody) return;
   tbody.innerHTML = '';
 
-  NER_DATA.stations.forEach(function (s, idx) {
+  var list = getFilteredStations(_activeRegionFilter, _activeDistrictFilter);
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="table-loading">No locations match the selected region/district filter.</td></tr>';
+    return;
+  }
+
+  list.forEach(function (s, idx) {
     var levelClass = 'badge--' + s.risk_level.toLowerCase();
     var tr = document.createElement('tr');
-    tr.className = 'station-row' + (idx === 0 ? ' station-row--active' : '');
+    tr.className = 'station-row' + ((_activeStation ? _activeStation.station === s.station : idx === 0) ? ' station-row--active' : '');
     tr.setAttribute('data-idx', idx);
     tr.setAttribute('data-station', s.station);
     tr.onclick = function () {
@@ -1192,9 +1298,10 @@ function populateStationTable() {
     var locState = getLocalizedState(s.state);
     var locStation = getLocalizedStation(s.station);
     var locLevel = getLocalizedRiskLevel(s.risk_level);
+    var subLoc = (s.district && s.state === 'Maharashtra') ? (s.district + ', ' + locState) : locState;
 
     tr.innerHTML =
-      '<td class="stn-name">' + locStation + '<span class="stn-state">' + locState + '</span></td>' +
+      '<td class="stn-name">' + locStation + '<span class="stn-state">' + subLoc + '</span></td>' +
       '<td><span class="risk-badge ' + levelClass + '">' + locLevel + '</span></td>' +
       '<td class="stn-score">' + s.risk_score + '</td>' +
       '<td class="stn-rain">' + s.rainfall_today + '<span class="unit">mm</span></td>' +
@@ -1212,7 +1319,7 @@ function populateAuthorityTable() {
   if (!tbody) return;
   tbody.innerHTML = '';
 
-  var sorted = NER_DATA.stations.slice().sort(function (a, b) { return b.risk_score - a.risk_score; });
+  var sorted = getFilteredStations(_authRegionFilter, 'ALL').slice().sort(function (a, b) { return b.risk_score - a.risk_score; });
 
   sorted.forEach(function (s) {
     var levelClass = 'badge--' + s.risk_level.toLowerCase();
@@ -1227,9 +1334,10 @@ function populateAuthorityTable() {
     var locState = getLocalizedState(s.state);
     var locStation = getLocalizedStation(s.station);
     var locLevel = getLocalizedRiskLevel(s.risk_level);
+    var subLoc = (s.district && s.state === 'Maharashtra') ? (s.district + ', ' + locState) : locState;
 
     tr.innerHTML =
-      '<td class="stn-name">' + locStation + '<span class="stn-state">' + locState + '</span></td>' +
+      '<td class="stn-name">' + locStation + '<span class="stn-state">' + subLoc + '</span></td>' +
       '<td><span class="risk-badge ' + levelClass + '">' + locLevel + '</span></td>' +
       '<td class="stn-score">' + s.risk_score + '</td>' +
       '<td class="stn-rain">' + s.rainfall_today + '<span class="unit">mm</span></td>' +
@@ -1246,7 +1354,7 @@ function populateAuthorityPriorityList() {
   var container = document.getElementById('authorityPriorityList');
   if (!container) return;
 
-  var sorted = NER_DATA.stations.slice().sort(function (a, b) { return b.risk_score - a.risk_score; });
+  var sorted = getFilteredStations(_authRegionFilter, 'ALL').slice().sort(function (a, b) { return b.risk_score - a.risk_score; });
   var top = sorted.slice(0, 6);
 
   container.innerHTML = '';
@@ -1292,14 +1400,15 @@ function setDetailPanel(s) {
   var locLevel = getLocalizedRiskLevel(s.risk_level);
 
   setText('detailStation', locStation);
-  setText('detailState',   s.district + ', ' + locState);
+  var typeTag = s.event_date ? (' · Historical Event: ' + s.event_date) : ' · Virtual Point (No Physical Sensor)';
+  setText('detailState',   s.district + ', ' + locState + ' [' + getStationRegion(s) + ']' + typeTag);
   setText('detailScore',   s.risk_score + ' / 100');
   setText('detailDate',    (_currentLang === 'hi' ? 'अद्यतन ' : 'As of ') + s.date);
   setText('detailRainToday', s.rainfall_today + ' mm');
   setText('detailRain7d',   s.rainfall_7d + ' mm');
   setText('detailRain14d',  s.rainfall_14d + ' mm');
-  setText('detailElev',     s.elevation_m + ' m');
-  setText('detailTemp',     s.temp_min + '° – ' + s.temp_max + '°C');
+  setText('detailElev',     s.elevation_m + ' m' + (s.slope_deg !== undefined && s.slope_deg !== null ? ' · ' + s.slope_deg + '° slope' : ''));
+  setText('detailTemp',     s.temp_min + '° – ' + s.temp_max + '°C' + (s.soil_moisture ? ' · Soil: ' + (s.soil_moisture * 100).toFixed(0) + '% vol' : ''));
   setText('impactStation',  locStation);
 
   // Gauge
@@ -1422,9 +1531,14 @@ function populateImpact(s) {
     [s.station + ' Village', s.district + ' Settlement', 'Hill Colony', 'Ridge Camp'];
   populateImpactList('impactVillageList', villageNames.slice(0, villages));
 
+  var isMH = getStationRegion(s) === 'Maharashtra';
   var roadNames = _currentLang === 'hi' ?
-    [locState + ' राजमार्ग', 'ज़िला मार्ग NH-40', 'पर्वतीय दर्रा मार्ग', 'वन मार्ग'] :
-    [s.state + ' Highway', 'District Road NH-40', 'Mountain Pass Route', 'Forest Track'];
+    (isMH
+      ? [s.district + ' घाट मार्ग', 'NH-66 मुंबई–गोवा / सह्याद्री कॉरिडोर', 'NH-48 एक्सप्रेसवे / राज्य राजमार्ग', 'ग्रामीण पहाड़ी संपर्क मार्ग']
+      : [locState + ' राजमार्ग', 'ज़िला मार्ग NH-40', 'पर्वतीय दर्रा मार्ग', 'वन मार्ग']) :
+    (isMH
+      ? [s.district + ' Ghat Corridor', 'NH-66 / Sahyadri State Highway', 'NH-48 Mumbai–Pune / Konkan Link', 'Rural Foothill Access Road']
+      : [s.state + ' Highway', 'District Road NH-40', 'Mountain Pass Route', 'Forest Track']);
   populateImpactList('impactRoadList', roadNames.slice(0, roads));
 
   var bridgeNames = _currentLang === 'hi' ?
@@ -1622,10 +1736,12 @@ function submitReport(e) {
   var reportObj = {
     type:        type.value,
     description: (descEl && descEl.value.trim()) || ('Observed ' + type.value.toLowerCase() + ' in the area.'),
-    latitude:    (latEl && latEl.value) ? parseFloat(latEl.value) : (_activeStation ? _activeStation.latitude  : null),
-    longitude:   (lonEl && lonEl.value) ? parseFloat(lonEl.value) : (_activeStation ? _activeStation.longitude : null),
-    station:     _activeStation ? _activeStation.name  : 'NER Regional Station',
-    state:       _activeStation ? _activeStation.state : 'NER'
+    latitude:    (latEl && latEl.value) ? parseFloat(latEl.value) : (_activeStation ? (_activeStation.lat || _activeStation.latitude)  : null),
+    longitude:   (lonEl && lonEl.value) ? parseFloat(lonEl.value) : (_activeStation ? (_activeStation.lon || _activeStation.longitude) : null),
+    station:     _activeStation ? (_activeStation.station || _activeStation.name) : 'Taliye (Mahad)',
+    region:      _activeStation ? getStationRegion(_activeStation) : 'Maharashtra',
+    district:    _activeStation ? (_activeStation.district || '') : 'Raigad',
+    state:       _activeStation ? _activeStation.state : 'Maharashtra'
   };
 
   // Update in-memory field reports list (for live UI)
@@ -1696,6 +1812,54 @@ function populateWarnings() {
   populateWarningsInto('authorityWarningGrid');
 }
 
+function populateWarningsInto(targetId) {
+  var grid = document.getElementById(targetId);
+  if (!grid || typeof NER_DATA === 'undefined') return;
+
+  var reg = targetId === 'authorityWarningGrid' ? _authRegionFilter : _activeRegionFilter;
+  var dist = targetId === 'authorityWarningGrid' ? 'ALL' : _activeDistrictFilter;
+  var scoped = getFilteredStations(reg, dist);
+  var pool = (scoped.length > 0 ? scoped : NER_DATA.stations)
+    .filter(function (s) { return s.risk_level === 'CRITICAL' || s.risk_level === 'HIGH' || s.risk_level === 'MODERATE'; })
+    .slice(0, 4);
+
+  if (pool.length === 0) {
+    grid.innerHTML = '<div class="warning-loading">No elevated warnings for the selected filter.</div>';
+    return;
+  }
+
+  grid.innerHTML = pool.map(function (s) {
+    var lvl = s.risk_level.toLowerCase();
+    var cls = (lvl === 'critical' || lvl === 'high' || lvl === 'moderate') ? ('warning-card--' + lvl) : 'warning-card--moderate';
+    var locStation = getLocalizedStation(s.station);
+    var locState = getLocalizedState(s.state);
+    var locLevel = getLocalizedRiskLevel(s.risk_level);
+    var corridor = getStationRegion(s) === 'Maharashtra' ? (s.district + ' ghat & foothill roads') : (s.district + ' hill roads');
+    return '<div class="warning-card ' + cls + '">' +
+      '<div class="warning-card-header">' +
+        '<span>' + locStation + ' (' + s.district + ', ' + locState + ')</span>' +
+        '<span>' + locLevel + ' · ' + s.risk_score + '/100</span>' +
+      '</div>' +
+      '<div class="warning-card-body">' +
+        '<div class="warning-meta">' +
+          '<span class="warning-meta-item">🌧 Today: <strong>' + s.rainfall_today + 'mm</strong></span>' +
+          '<span class="warning-meta-item">📅 7d: <strong>' + s.rainfall_7d + 'mm</strong></span>' +
+          (s.slope_deg !== undefined && s.slope_deg !== null ? '<span class="warning-meta-item">⛰ Slope: <strong>' + s.slope_deg + '°</strong></span>' : '') +
+        '</div>' +
+        '<div class="warning-precautions">' +
+          '<span class="warning-precautions-title">Recommended Precautions</span>' +
+          '<div class="warning-precaution">Monitor drainage and avoid vulnerable ' + corridor + ' during heavy rain.</div>' +
+          '<div class="warning-precaution">Report fresh ground cracks or seepage to SDMA (1070 / 112).</div>' +
+        '</div>' +
+        '<div class="warning-exposure">' +
+          '<span class="warning-exposure-chip">' + getStationRegion(s) + '</span>' +
+          '<span class="warning-exposure-chip">' + (s.event_date ? 'Historical: ' + s.event_date : 'Virtual Point · No Sensor') + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
 // ═══════════════════════════════════════════════════════════════
 // ALERTS LIST (authority sidebar)
 // ═══════════════════════════════════════════════════════════════
@@ -1703,7 +1867,8 @@ function populateAlertsList(targetId) {
   var ul = document.getElementById(targetId || 'alertsList');
   if (!ul) return;
   ul.innerHTML = '';
-  var shown = NER_DATA.stations.slice(0, 5);
+  var scoped = getFilteredStations(_activeRegionFilter, _activeDistrictFilter);
+  var shown = (scoped.length > 0 ? scoped : NER_DATA.stations).slice(0, 5);
   shown.forEach(function (s) {
     var levelClass = 'alert-item--' + s.risk_level.toLowerCase();
     var li = document.createElement('li');
@@ -1829,10 +1994,11 @@ function setWidth(id, pct) {
 var _map              = null;
 var _riskLayerGroup   = null;
 var _labelLayerGroup  = null;
+var _historyLayerGroup = null;
 var _rainLayerGroup   = null;
 var _markerMap        = {};   // station name → leaflet marker
 var _selectedMapStation = null;
-var _layerState = { risk: true, labels: true, rainfall: false, terrain: false };
+var _layerState = { risk: true, labels: true, history: true, rainfall: false, terrain: false };
 
 var _tileStreet = null;
 var _tileSatellite = null;
@@ -1845,6 +2011,18 @@ var RISK_COLOURS = {
   LOW:      '#166534'
 };
 
+function fitMapToRegion(region, district) {
+  if (!_map || typeof NER_DATA === 'undefined') return;
+  var subset = getFilteredStations(region, district);
+  if (subset.length === 0) subset = NER_DATA.stations;
+  if (subset.length === 1) {
+    _map.setView([subset[0].lat, subset[0].lon], 10, { animate: true });
+  } else if (subset.length > 1) {
+    var latlngs = subset.map(function (s) { return [s.lat, s.lon]; });
+    _map.fitBounds(L.latLngBounds(latlngs).pad(0.14), { animate: true });
+  }
+}
+
 // ── Init map once the citizen view is shown ─────────────────────
 function ensureMapInit() {
   if (_map) {
@@ -1856,10 +2034,10 @@ function ensureMapInit() {
   var container = document.getElementById('nerMap');
   if (!container) return;
 
-  // Centre on NE India
+  // Centre on Maharashtra (Primary) with Pan-India coverage
   _map = L.map('nerMap', {
-    center: [26.0, 92.5],
-    zoom: 6,
+    center: [18.5, 74.5],
+    zoom: 7,
     zoomControl: true,
     attributionControl: true
   });
@@ -1876,25 +2054,51 @@ function ensureMapInit() {
   );
 
   // Layer groups
-  _riskLayerGroup  = L.layerGroup().addTo(_map);
-  _labelLayerGroup = L.layerGroup().addTo(_map);
-  _rainLayerGroup  = L.layerGroup();   // not added by default
+  _riskLayerGroup    = L.layerGroup().addTo(_map);
+  _labelLayerGroup   = L.layerGroup().addTo(_map);
+  _historyLayerGroup = L.layerGroup().addTo(_map);
+  _rainLayerGroup    = L.layerGroup();   // not added by default
 
-  // Plot all stations
+  // Plot all stations (both Maharashtra and NER) + Historical Landslide overlay
   if (typeof NER_DATA !== 'undefined') {
-    NER_DATA.stations.forEach(function (s) { addStationMarker(s); });
+    NER_DATA.stations.forEach(function (s) {
+      addStationMarker(s);
+      if (s.event_date) addHistoricalLandslideMarker(s);
+    });
   }
 
-  // Fit bounds to all markers
-  if (NER_DATA && NER_DATA.stations.length > 0) {
-    var latlngs = NER_DATA.stations.map(function (s) { return [s.lat, s.lon]; });
-    _map.fitBounds(L.latLngBounds(latlngs).pad(0.12));
-  }
+  // Fit bounds to active region (Maharashtra prioritized on load)
+  fitMapToRegion(_activeRegionFilter, _activeDistrictFilter);
 
   // If a station is already selected, highlight its marker
   if (_activeStation) {
     highlightMapMarker(_activeStation);
   }
+}
+
+function addHistoricalLandslideMarker(s) {
+  if (!_historyLayerGroup) return;
+  var histMarker = L.circleMarker([s.lat, s.lon], {
+    radius: 22,
+    color: '#7c3aed',
+    weight: 1.5,
+    dashArray: '4 3',
+    fillColor: '#7c3aed',
+    fillOpacity: 0.08
+  });
+  var histPopup =
+    '<div class="map-popup">' +
+      '<div class="map-popup-header" style="background:#5b21b6">📜 Historical Landslide: ' + s.station + '</div>' +
+      '<div class="map-popup-body">' +
+        '<div class="map-popup-row"><span>District</span><strong>' + s.district + ', ' + s.state + '</strong></div>' +
+        '<div class="map-popup-row"><span>Event Date</span><strong>' + s.event_date + '</strong></div>' +
+        (s.nrsc_rank ? '<div class="map-popup-row"><span>NRSC Rank</span><strong>#' + s.nrsc_rank + ' / 147</strong></div>' : '') +
+        '<div style="font-size:11px;color:#475569;margin-top:6px;">' + (s.landslide_history || '') + '</div>' +
+        '<div style="font-size:10px;color:#64748b;margin-top:4px;font-style:italic;">Historical / Virtual Point (No Physical Sensor)</div>' +
+      '</div>' +
+    '</div>';
+  histMarker.bindPopup(histPopup, { maxWidth: 230 });
+  histMarker.addTo(_historyLayerGroup);
 }
 
 // ── Create a custom div marker ──────────────────────────────────
@@ -2022,9 +2226,11 @@ function updateMapInfoPanel(s) {
       '<div class="map-info-row"><span class="map-info-row-label">📈 Trend</span><span class="map-info-row-val">' + trendText + '</span></div>' +
       '<div class="map-info-row"><span class="map-info-row-label">🌧 Today Rain</span><span class="map-info-row-val">' + s.rainfall_today + ' mm</span></div>' +
       '<div class="map-info-row"><span class="map-info-row-label">📅 7-Day Rain</span><span class="map-info-row-val">' + s.rainfall_7d + ' mm</span></div>' +
-      '<div class="map-info-row"><span class="map-info-row-label">⛰ Elevation</span><span class="map-info-row-val">' + s.elevation_m + ' m</span></div>' +
+      '<div class="map-info-row"><span class="map-info-row-label">⛰ Elevation / Slope</span><span class="map-info-row-val">' + s.elevation_m + ' m' + (s.slope_deg !== undefined && s.slope_deg !== null ? ' · ' + s.slope_deg + '°' : '') + '</span></div>' +
+      (s.soil_moisture ? '<div class="map-info-row"><span class="map-info-row-label">💧 Soil Moisture</span><span class="map-info-row-val">' + (s.soil_moisture * 100).toFixed(1) + '% vol</span></div>' : '') +
       '<div class="map-info-row"><span class="map-info-row-label">🌡 Temp Range</span><span class="map-info-row-val">' + s.temp_min + '° – ' + s.temp_max + '°C</span></div>' +
-      '<div class="map-info-row"><span class="map-info-row-label">📍 District</span><span class="map-info-row-val">' + s.district + '</span></div>';
+      '<div class="map-info-row"><span class="map-info-row-label">📍 District / Region</span><span class="map-info-row-val">' + s.district + ' (' + getStationRegion(s) + ')</span></div>' +
+      '<div class="map-info-row"><span class="map-info-row-label">🛰 Point Type</span><span class="map-info-row-val">' + (s.event_date ? 'Historical (' + s.event_date + ')' : 'Virtual · No Sensor') + '</span></div>';
   }
 
   var footer = document.getElementById('mapInfoFooter');
@@ -2049,6 +2255,7 @@ function toggleLayer(name) {
   var btn = document.getElementById(
     name === 'risk'     ? 'layerRisk' :
     name === 'labels'   ? 'layerLabels' :
+    name === 'history'  ? 'layerHistory' :
     name === 'rainfall' ? 'layerRainfall' :
     name === 'terrain'  ? 'layerTerrain' : ''
   );
@@ -2061,6 +2268,10 @@ function toggleLayer(name) {
   if (name === 'labels') {
     if (_layerState.labels) _labelLayerGroup.addTo(_map);
     else _map.removeLayer(_labelLayerGroup);
+  }
+  if (name === 'history' && _historyLayerGroup) {
+    if (_layerState.history) _historyLayerGroup.addTo(_map);
+    else _map.removeLayer(_historyLayerGroup);
   }
   if (name === 'rainfall') {
     if (_layerState.rainfall) _rainLayerGroup.addTo(_map);
@@ -2117,64 +2328,64 @@ function initFieldReports() {
     return;
   }
 
-  // Seed sample realistic reports from NER data
+  // Seed sample realistic field observations from Maharashtra + NER datasets
   var stations = (typeof NER_DATA !== 'undefined' && NER_DATA.stations) ? NER_DATA.stations : [];
-  var s1 = stations[0] || { name: 'Mawsynram East', state: 'Meghalaya', latitude: 25.30, longitude: 91.58 };
-  var s2 = stations[1] || { name: 'Cherrapunji Upper', state: 'Meghalaya', latitude: 25.27, longitude: 91.73 };
-  var s3 = stations[2] || { name: 'Nongstoin Ridge', state: 'Meghalaya', latitude: 25.52, longitude: 91.27 };
-  var s4 = stations[3] || { name: 'Aizawl North Hill', state: 'Mizoram', latitude: 23.73, longitude: 92.71 };
+  var mh1 = stations.find(function(x) { return x.district === 'Raigad'; }) || { station: 'Taliye (Mahad)', state: 'Maharashtra', lat: 18.1097, lon: 73.5839 };
+  var mh2 = stations.find(function(x) { return x.district === 'Pune'; }) || { station: 'Tamhini Ghat (Mulshi)', state: 'Maharashtra', lat: 18.4759, lon: 73.4592 };
+  var mh3 = stations.find(function(x) { return x.district === 'Kolhapur'; }) || { station: 'Gaganbawda (Karul Ghat)', state: 'Maharashtra', lat: 16.53, lon: 73.81 };
+  var ne1 = stations.find(function(x) { return x.station === 'Kohima'; }) || { station: 'Kohima', state: 'Nagaland', lat: 25.67, lon: 94.12 };
 
   _fieldReports = [
     {
-      id: 'REP-8401',
-      type: 'Tilted Trees / Poles',
-      desc: 'Observed telephone poles leaning ~20 degrees down the slope near NH-40 curve after heavy rainfall.',
-      lat: s1.latitude,
-      lon: s1.longitude,
-      station: s1.name,
-      state: s1.state,
-      time: '12 mins ago',
-      status: 'pending',
-      verifiedBy: null,
-      verifiedAt: null
-    },
-    {
-      id: 'REP-8397',
+      id: 'REP-9104',
       type: 'Ground Cracks',
-      desc: 'Fresh 2-inch wide fissures across the unpaved access road near residential cluster.',
-      lat: s2.latitude,
-      lon: s2.longitude,
-      station: s2.name,
-      state: s2.state,
-      time: '45 mins ago',
+      desc: 'Fresh tension cracks and muddy seepage noticed on upper hill-cut road above Mahad valley after sustained monsoon showers.',
+      lat: mh1.lat,
+      lon: mh1.lon,
+      station: mh1.station,
+      state: mh1.state,
+      time: '18 mins ago',
       status: 'pending',
       verifiedBy: null,
       verifiedAt: null
     },
     {
-      id: 'REP-8380',
+      id: 'REP-9098',
+      type: 'Rockfall',
+      desc: 'Loose basalt boulders and scree washed onto Tamhini Ghat carriageway near Adharwadi bend.',
+      lat: mh2.lat,
+      lon: mh2.lon,
+      station: mh2.station,
+      state: mh2.state,
+      time: '52 mins ago',
+      status: 'pending',
+      verifiedBy: null,
+      verifiedAt: null
+    },
+    {
+      id: 'REP-9082',
       type: 'Debris Flow',
-      desc: 'Mud and loose gravel washed down onto the drainage culvert causing minor water backup.',
-      lat: s3.latitude,
-      lon: s3.longitude,
-      station: s3.name,
-      state: s3.state,
+      desc: 'Lateritic mudflow obstructing roadside culvert along Karul-Gaganbawda ghat section.',
+      lat: mh3.lat,
+      lon: mh3.lon,
+      station: mh3.station,
+      state: mh3.state,
       time: '3 hours ago',
       status: 'verified',
-      verifiedBy: 'Field Officer D. Sangma (SDMA)',
+      verifiedBy: 'Field Officer S. Kulkarni (SDMA MH)',
       verifiedAt: '2 hours ago'
     },
     {
       id: 'REP-8354',
-      type: 'Rockfall',
-      desc: 'Small boulder fragments spotted on hillside footpath. Slope looks marginally unstable.',
-      lat: s4.latitude,
-      lon: s4.longitude,
-      station: s4.name,
-      state: s4.state,
+      type: 'Tilted Trees / Poles',
+      desc: 'Leaning utility poles observed along NH-29 slope-cut bend near Kohima.',
+      lat: ne1.lat,
+      lon: ne1.lon,
+      station: ne1.station,
+      state: ne1.state,
       time: 'Yesterday, 18:20',
       status: 'verified',
-      verifiedBy: 'Inspector R. Lalthanga (DDMA)',
+      verifiedBy: 'Inspector K. Angami (DDMA Nagaland)',
       verifiedAt: 'Yesterday, 19:10'
     }
   ];

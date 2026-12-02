@@ -34,6 +34,14 @@
       "use": "@vercel/static"
     },
     {
+      "src": "data/maharashtra_landslide_inventory.json",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "data/gsi_maharashtra_reports.json",
+      "use": "@vercel/static"
+    },
+    {
       "src": "ne_mountains.jpg",
       "use": "@vercel/static"
     },
@@ -70,6 +78,14 @@
     {
       "src": "/data/ner_predictions.js",
       "dest": "/data/ner_predictions.js"
+    },
+    {
+      "src": "/data/maharashtra_landslide_inventory.json",
+      "dest": "/data/maharashtra_landslide_inventory.json"
+    },
+    {
+      "src": "/data/gsi_maharashtra_reports.json",
+      "dest": "/data/gsi_maharashtra_reports.json"
     },
     {
       "src": "/ne_mountains.jpg",

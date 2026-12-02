@@ -104,7 +104,7 @@ const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true },
   passwordHash: { type: String, required: true },
   role: { type: String, enum: ['citizen', 'authority'], default: 'citizen' },
-  monitoredStation: { type: String, default: 'Gangtok' },
+  monitoredStation: { type: String, default: 'Taliye (Mahad)' },
   emailAlertsEnabled: { type: Boolean, default: true },
   createdAt: { type: Date, default: Date.now }
 });
@@ -112,7 +112,9 @@ const userSchema = new mongoose.Schema({
 const alertLogSchema = new mongoose.Schema({
   stationId: String,
   stationName: { type: String, required: true },
+  region: { type: String, default: 'Maharashtra' },
   state: String,
+  district: { type: String, default: '' },
   riskScore: { type: Number, required: true },
   riskLevel: { type: String, required: true },
   triggerSource: { type: String, default: 'automated' },
@@ -128,7 +130,9 @@ const hazardReportSchema = new mongoose.Schema({
   latitude:    { type: Number, default: null },
   longitude:   { type: Number, default: null },
   station:     { type: String, default: 'Unknown' },
-  state:       { type: String, default: 'NER' },
+  region:      { type: String, default: 'Maharashtra' },
+  district:    { type: String, default: '' },
+  state:       { type: String, default: 'Maharashtra' },
   reportedBy:  { type: String, default: 'anonymous' },  // user email or 'anonymous'
   status:      { type: String, enum: ['pending', 'verified', 'dismissed'], default: 'pending' },
   submittedAt: { type: Date, default: Date.now }
@@ -172,7 +176,7 @@ async function seedDefaultAccounts() {
     const existingAuth = await UserModel.findOne({ email: defaultAuthEmail });
     if (!existingAuth) {
       await UserModel.create({
-        name: 'State Disaster Management Authority (NER)',
+        name: 'State Disaster Management Authority (Maharashtra & NER)',
         email: defaultAuthEmail,
         passwordHash: hash,
         role: 'authority',
@@ -189,7 +193,7 @@ async function seedDefaultAccounts() {
         email: defaultCitizenEmail,
         passwordHash: hash,
         role: 'citizen',
-        monitoredStation: 'Kohima',
+        monitoredStation: 'Taliye (Mahad)',
         emailAlertsEnabled: true
       });
       console.log('🌱 Seeded default Citizen account in MongoDB:', defaultCitizenEmail);
@@ -199,7 +203,7 @@ async function seedDefaultAccounts() {
     if (!existingAuth) {
       localStore.createUser({
         id: 'auth_seed_' + Date.now(),
-        name: 'State Disaster Management Authority (NER)',
+        name: 'State Disaster Management Authority (Maharashtra & NER)',
         email: defaultAuthEmail,
         passwordHash: hash,
         role: 'authority',
@@ -218,7 +222,7 @@ async function seedDefaultAccounts() {
         email: defaultCitizenEmail,
         passwordHash: hash,
         role: 'citizen',
-        monitoredStation: 'Kohima',
+        monitoredStation: 'Taliye (Mahad)',
         emailAlertsEnabled: true,
         createdAt: new Date().toISOString()
       });
@@ -276,7 +280,7 @@ const DB = {
     };
   },
 
-  async createUser({ name, email, password, role = 'citizen', monitoredStation = 'Gangtok', emailAlertsEnabled = true }) {
+  async createUser({ name, email, password, role = 'citizen', monitoredStation = 'Taliye (Mahad)', emailAlertsEnabled = true }) {
     const salt = bcrypt.genSaltSync(10);
     const passwordHash = bcrypt.hashSync(password, salt);
 
@@ -363,12 +367,15 @@ const DB = {
     return localStore.getSubscribersForStation(stationName);
   },
 
-  async recordAlert({ stationId, stationName, state, riskScore, riskLevel, triggerSource, recipients, status = 'Email Sent', details = {} }) {
+  async recordAlert({ stationId, stationName, region, state, district = '', riskScore, riskLevel, triggerSource, recipients, status = 'Email Sent', details = {} }) {
+    const resolvedRegion = region || (state === 'Maharashtra' ? 'Maharashtra' : 'NER');
     if (isMongoConnected && AlertLogModel) {
       const doc = await AlertLogModel.create({
         stationId,
         stationName,
+        region: resolvedRegion,
         state,
+        district,
         riskScore,
         riskLevel,
         triggerSource,
@@ -380,7 +387,9 @@ const DB = {
       return {
         id: doc._id.toString(),
         stationName: doc.stationName,
+        region: doc.region,
         state: doc.state,
+        district: doc.district,
         riskScore: doc.riskScore,
         riskLevel: doc.riskLevel,
         triggerSource: doc.triggerSource,
@@ -394,7 +403,9 @@ const DB = {
       id: 'alert_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
       stationId,
       stationName,
+      region: resolvedRegion,
       state,
+      district,
       riskScore,
       riskLevel,
       triggerSource,
@@ -406,13 +417,20 @@ const DB = {
     return localStore.addAlertLog(log);
   },
 
-  async getAlertHistory(limit = 50) {
+  async getAlertHistory(limit = 50, filters = {}) {
+    const { region, state, district } = filters || {};
     if (isMongoConnected && AlertLogModel) {
-      const list = await AlertLogModel.find().sort({ sentAt: -1 }).limit(limit);
+      const q = {};
+      if (region && region !== 'ALL') q.region = new RegExp('^' + region.trim() + '$', 'i');
+      if (state && state !== 'ALL') q.state = new RegExp('^' + state.trim() + '$', 'i');
+      if (district && district !== 'ALL') q.district = new RegExp('^' + district.trim() + '$', 'i');
+      const list = await AlertLogModel.find(q).sort({ sentAt: -1 }).limit(limit);
       return list.map(l => ({
         id: l._id.toString(),
         stationName: l.stationName,
+        region: l.region || (l.state === 'Maharashtra' ? 'Maharashtra' : 'NER'),
         state: l.state,
+        district: l.district || '',
         riskScore: l.riskScore,
         riskLevel: l.riskLevel,
         triggerSource: l.triggerSource,
@@ -421,14 +439,22 @@ const DB = {
         sentAt: l.sentAt
       }));
     }
-    return localStore.getAlertLogs(limit);
+    let logs = localStore.getAlertLogs(200).map(l => ({
+      ...l,
+      region: l.region || (l.state === 'Maharashtra' ? 'Maharashtra' : 'NER')
+    }));
+    if (region && region !== 'ALL') logs = logs.filter(l => (l.region || '').toLowerCase() === region.trim().toLowerCase());
+    if (state && state !== 'ALL') logs = logs.filter(l => (l.state || '').toLowerCase() === state.trim().toLowerCase());
+    if (district && district !== 'ALL') logs = logs.filter(l => (l.district || '').toLowerCase() === district.trim().toLowerCase());
+    return logs.slice(0, limit);
   },
 
   // ── Hazard Reports ─────────────────────────────────────────────
-  async recordHazardReport({ type, description, latitude, longitude, station, state, reportedBy = 'anonymous' }) {
+  async recordHazardReport({ type, description, latitude, longitude, station, region, district = '', state, reportedBy = 'anonymous' }) {
+    const resolvedRegion = region || (state === 'Maharashtra' ? 'Maharashtra' : 'NER');
     if (isMongoConnected && HazardReportModel) {
       const doc = await HazardReportModel.create({
-        type, description, latitude, longitude, station, state, reportedBy
+        type, description, latitude, longitude, station, region: resolvedRegion, district, state, reportedBy
       });
       return {
         id: doc._id.toString(),
@@ -437,6 +463,8 @@ const DB = {
         latitude: doc.latitude,
         longitude: doc.longitude,
         station: doc.station,
+        region: doc.region,
+        district: doc.district,
         state: doc.state,
         reportedBy: doc.reportedBy,
         status: doc.status,
@@ -446,7 +474,7 @@ const DB = {
     // Local fallback
     const report = {
       id: 'RPT-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6),
-      type, description, latitude, longitude, station, state, reportedBy,
+      type, description, latitude, longitude, station, region: resolvedRegion, district, state, reportedBy,
       status: 'pending',
       submittedAt: new Date().toISOString()
     };
@@ -457,9 +485,14 @@ const DB = {
     return report;
   },
 
-  async getHazardReports(limit = 100) {
+  async getHazardReports(limit = 100, filters = {}) {
+    const { region, state, district } = filters || {};
     if (isMongoConnected && HazardReportModel) {
-      const list = await HazardReportModel.find().sort({ submittedAt: -1 }).limit(limit);
+      const q = {};
+      if (region && region !== 'ALL') q.region = new RegExp('^' + region.trim() + '$', 'i');
+      if (state && state !== 'ALL') q.state = new RegExp('^' + state.trim() + '$', 'i');
+      if (district && district !== 'ALL') q.district = new RegExp('^' + district.trim() + '$', 'i');
+      const list = await HazardReportModel.find(q).sort({ submittedAt: -1 }).limit(limit);
       return list.map(r => ({
         id: r._id.toString(),
         type: r.type,
@@ -467,13 +500,22 @@ const DB = {
         latitude: r.latitude,
         longitude: r.longitude,
         station: r.station,
+        region: r.region || (r.state === 'Maharashtra' ? 'Maharashtra' : 'NER'),
+        district: r.district || '',
         state: r.state,
         reportedBy: r.reportedBy,
         status: r.status,
         submittedAt: r.submittedAt
       }));
     }
-    return (localStore.data.hazardReports || []).slice(0, limit);
+    let reports = (localStore.data.hazardReports || []).map(r => ({
+      ...r,
+      region: r.region || (r.state === 'Maharashtra' ? 'Maharashtra' : 'NER')
+    }));
+    if (region && region !== 'ALL') reports = reports.filter(r => (r.region || '').toLowerCase() === region.trim().toLowerCase());
+    if (state && state !== 'ALL') reports = reports.filter(r => (r.state || '').toLowerCase() === state.trim().toLowerCase());
+    if (district && district !== 'ALL') reports = reports.filter(r => (r.district || '').toLowerCase() === district.trim().toLowerCase());
+    return reports.slice(0, limit);
   }
 };
 

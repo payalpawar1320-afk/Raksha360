@@ -1,4 +1,5 @@
 require('dotenv').config();
+const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -62,17 +63,85 @@ function verifyAuth(req, res, next) {
 app.get('/api/status', (req, res) => {
   res.json({
     status: 'online',
-    system: 'Raksha360 Early Warning & Alert Engine',
+    system: 'Raksha360 Pan-India Early Warning & Alert Engine (Maharashtra + NER)',
+    regions: ['Maharashtra', 'NER'],
     database: DB.isMongo() ? 'MongoDB' : 'Embedded Local Store',
     timestamp: new Date()
   });
+});
+
+// Helper: load unified Pan-India stations from data/ner_data.js
+function loadPanIndiaStations() {
+  try {
+    const raw = fs.readFileSync(path.join(__dirname, 'data', 'ner_data.js'), 'utf-8');
+    const startIdx = raw.indexOf('{');
+    const endIdx = raw.lastIndexOf('}');
+    if (startIdx >= 0 && endIdx > startIdx) {
+      return JSON.parse(raw.slice(startIdx, endIdx + 1));
+    }
+  } catch (err) {
+    console.warn('Could not load stations dataset:', err.message);
+  }
+  return { stations: [] };
+}
+
+// 1b. Pan-India Locations & Region/District Filtering API
+app.get('/api/locations', (req, res) => {
+  const dataset = loadPanIndiaStations();
+  let stations = dataset.stations || [];
+  const { region, state, district } = req.query;
+
+  if (region && region !== 'ALL') {
+    stations = stations.filter(s => (s.region || '').toLowerCase() === region.trim().toLowerCase());
+  }
+  if (state && state !== 'ALL') {
+    stations = stations.filter(s => (s.state || '').toLowerCase() === state.trim().toLowerCase());
+  }
+  if (district && district !== 'ALL') {
+    stations = stations.filter(s => (s.district || '').toLowerCase() === district.trim().toLowerCase());
+  }
+
+  return res.json({
+    generated_at: dataset.generated_at || null,
+    source: dataset.source || null,
+    total: stations.length,
+    regions: [...new Set((dataset.stations || []).map(s => s.region).filter(Boolean))],
+    stations
+  });
+});
+
+// 1c. Maharashtra Historical Landslide Inventory & GSI Catalog API
+app.get('/api/maharashtra/inventory', (req, res) => {
+  try {
+    const invPath = path.join(__dirname, 'data', 'maharashtra_landslide_inventory.json');
+    const gsiPath = path.join(__dirname, 'data', 'gsi_maharashtra_reports.json');
+    const inventory = fs.existsSync(invPath) ? JSON.parse(fs.readFileSync(invPath, 'utf-8')) : { records: [] };
+    const gsi = fs.existsSync(gsiPath) ? JSON.parse(fs.readFileSync(gsiPath, 'utf-8')) : { total_maharashtra_reports: 0 };
+    let records = inventory.records || [];
+    const { district } = req.query;
+    if (district && district !== 'ALL') {
+      records = records.filter(r => (r.district || '').toLowerCase() === district.trim().toLowerCase());
+    }
+    return res.json({
+      dataset_name: inventory.dataset_name,
+      retrieved_at_utc: inventory.retrieved_at_utc,
+      sensor_disclaimer: inventory.sensor_disclaimer,
+      districts_covered: inventory.districts_covered || [],
+      gsi_official_report_count: gsi.total_maharashtra_reports || 0,
+      gsi_source_url: gsi.source_url || null,
+      total: records.length,
+      records
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
 });
 
 
 // 2. Citizen Sign Up
 app.post('/api/auth/register', async (req, res) => {
   try {
-    const { name, email, password, monitoredStation = 'Gangtok' } = req.body;
+    const { name, email, password, monitoredStation = 'Taliye (Mahad)' } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({ error: 'Name, email, and password are required.' });
@@ -183,7 +252,9 @@ app.post('/api/citizen/preferences', verifyAuth, async (req, res) => {
 // 6. Get Alert History (Dispatched emails & status)
 app.get('/api/alerts/history', async (req, res) => {
   try {
-    const history = await DB.getAlertHistory(50);
+    const limit = parseInt(req.query.limit) || 50;
+    const { region, state, district } = req.query;
+    const history = await DB.getAlertHistory(limit, { region, state, district });
     return res.json({ history });
   } catch (err) {
     return res.status(500).json({ error: err.message });
@@ -195,7 +266,7 @@ app.get('/api/alerts/history', async (req, res) => {
 // 7a. Submit a Citizen Hazard Report → saved to MongoDB Atlas
 app.post('/api/reports/submit', async (req, res) => {
   try {
-    const { type, description, latitude, longitude, station, state } = req.body;
+    const { type, description, latitude, longitude, station, region, district, state } = req.body;
 
     if (!type) {
       return res.status(400).json({ error: 'Hazard type is required.' });
@@ -212,13 +283,18 @@ app.post('/api/reports/submit', async (req, res) => {
       } catch (_) { /* not logged in, stay anonymous */ }
     }
 
+    const resolvedState = state || 'Maharashtra';
+    const resolvedRegion = region || (resolvedState === 'Maharashtra' ? 'Maharashtra' : 'NER');
+
     const report = await DB.recordHazardReport({
       type,
       description: description || '',
       latitude: latitude ? parseFloat(latitude) : null,
       longitude: longitude ? parseFloat(longitude) : null,
       station: station || 'Unknown',
-      state: state || 'NER',
+      region: resolvedRegion,
+      district: district || '',
+      state: resolvedState,
       reportedBy
     });
 
@@ -237,7 +313,8 @@ app.post('/api/reports/submit', async (req, res) => {
 app.get('/api/reports', async (req, res) => {
   try {
     const limit = parseInt(req.query.limit) || 100;
-    const reports = await DB.getHazardReports(limit);
+    const { region, state, district } = req.query;
+    const reports = await DB.getHazardReports(limit, { region, state, district });
     return res.json({ reports, total: reports.length });
   } catch (err) {
     return res.status(500).json({ error: err.message });
@@ -249,7 +326,9 @@ app.post('/api/alerts/evaluate-risk', async (req, res) => {
   try {
     const {
       stationName,
-      state = 'NER',
+      region = null,
+      state = 'Maharashtra',
+      district = '',
       riskScore = 0,
       riskLevel = 'LOW',
       rainfallToday = 0,
@@ -258,6 +337,7 @@ app.post('/api/alerts/evaluate-risk', async (req, res) => {
       triggerSource = 'automated',
       currentUserEmail = null
     } = req.body;
+    const resolvedRegion = region || (state === 'Maharashtra' ? 'Maharashtra' : 'NER');
 
     if (!stationName) {
       return res.status(400).json({ error: 'stationName is required.' });
@@ -304,7 +384,9 @@ app.post('/api/alerts/evaluate-risk', async (req, res) => {
       const log = await DB.recordAlert({
         stationId: stationName.toLowerCase().replace(/\s+/g, '_'),
         stationName,
+        region: resolvedRegion,
         state,
+        district,
         riskScore: numericScore,
         riskLevel,
         triggerSource,
@@ -338,7 +420,9 @@ app.post('/api/alerts/evaluate-risk', async (req, res) => {
     const log = await DB.recordAlert({
       stationId: stationName.toLowerCase().replace(/\s+/g, '_'),
       stationName,
+      region: resolvedRegion,
       state,
+      district,
       riskScore: numericScore,
       riskLevel,
       triggerSource,

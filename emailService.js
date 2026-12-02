@@ -84,7 +84,7 @@ function buildAlertEmailHtml({ stationName, state, riskScore, riskLevel, rainfal
 
     ${isDemo ? `
     <div style="background:#451a03;border-bottom:1px solid #78350f;padding:8px 24px;color:#fde68a;font-size:11.5px;font-weight:600;letter-spacing:0.4px;">
-      🧪 [DEMO / SIMULATION MODE] — Automated early warning triggered for SIH 2026 Evaluation.
+      🧪 [DEMO / SIMULATION MODE] — Automated early warning triggered for Seva Foundation Evaluation.
     </div>
     ` : ''}
 
@@ -159,7 +159,7 @@ function buildAlertEmailHtml({ stationName, state, riskScore, riskLevel, rainfal
     <!-- Footer -->
     <div style="padding:16px 24px;background:#0d1527;border-top:1px solid rgba(255,255,255,0.06);font-size:11px;color:#64748b;line-height:1.5;">
       You received this automated notification because your email is registered for early warnings in <strong>${stationName}</strong> on the Raksha360 Decision Support System.<br>
-      Automated AI Risk Engine · North Eastern Region (NER) · Smart India Hackathon 2026.
+      Automated AI Risk Engine · Pan-India (Maharashtra &amp; NER) · Seva Innovation Challenge.
     </div>
   </div>
 </body>
